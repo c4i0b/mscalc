@@ -180,25 +180,37 @@ just visual     # deterministic light/dark captures and pixel comparisons
 just screenshots
 ```
 
-`just check` runs `lint`, `test` and `visual`. `tools/` holds the gates,
+`just check` runs `lint`, `test` and `visual`. CI runs those three gates as
+separate checks inside the same tooling image. `tools/` holds the gates,
 release tooling, screenshot capture and the Xvfb visual check; `docs/` holds
 environment, architecture, testing and release policy.
 
 ## 🚢 Releasing
 
-Releases use the gated `just ship` flow (same model as topmatic):
+Releases use the gated `just ship` flow (same model as topmatic). Main accepts
+changes through PRs only once branch protection is enabled, so release commits
+go through a release branch:
 
 ```sh
-just ship plan --bump patch
-just ship prepare --bump 0.1.0
-just ship publish --bump 0.1.0 --yes
+git checkout -b release/v0.1.1
+just ship prepare --bump 0.1.1
+git push -u origin release/v0.1.1
+```
+
+Open a PR titled `release: v0.1.1`, wait for the `lint`, `test` and `visual`
+checks, and squash merge it. Then publish from `main`:
+
+```sh
+git checkout main && git pull
+MSCALC_DIRECT=1 just ship publish --bump 0.1.1 --yes
 just shell -c 'cargo publish --locked'
 ```
 
 Publishing creates the GitHub Release, uploads the prebuilt tarball and
 `install.sh`, and publishes the crate to crates.io using the host token mounted
-into the tooling container. See [docs/releases.md](docs/releases.md) for the
-process.
+into the tooling container. `MSCALC_DIRECT=1` keeps the GitHub release stage on
+the host where keyring-based `gh` auth lives; `prepare` and `cargo publish` run
+in the tooling container. See [docs/releases.md](docs/releases.md) for details.
 
 ## 🧭 How it works
 

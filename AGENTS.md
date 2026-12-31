@@ -5,6 +5,7 @@ Rust and egui desktop calculator that recreates the Windows Calculator experienc
 ## Rules
 
 - Run `just lint` and `just test` before every commit. The pre-commit hook runs the same gate.
+- Open a pull request for changes to `main`; direct pushes are blocked.
 - Test-first, always. Put each behavior at its cheapest test layer. Core calculator logic stays pure Rust and never imports egui.
 - Keep the implementation independent. Do not copy Microsoft assets, logos or code.
 - Toolchain commands go through `just`. A missing tool is a `Containerfile` bug, not an install-at-runtime step.

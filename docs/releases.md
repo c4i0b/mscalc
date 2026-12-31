@@ -23,7 +23,9 @@ same three stages as topmatic:
   (current/proposed version, tag, changelog section, tree status).
 - `just ship prepare --bump X.Y.Z` bumps `Cargo.toml`, refreshes
   `Cargo.lock` with `cargo update --workspace`, dates the `## [Unreleased]`
-  changelog section and commits `release: vX.Y.Z`.
+  changelog section and commits `release: vX.Y.Z`. With PR-only `main`, run it
+  on a `release/vX.Y.Z` branch, open a PR titled `release: vX.Y.Z`, let the
+  `lint`, `test` and `visual` checks pass, and squash merge it.
 - `just ship publish --bump X.Y.Z --yes` is the irreversible boundary. It
   refuses without a clean tree, an absent tag, a changelog section, a release
   commit at HEAD and green exact-SHA CI, then creates and pushes the tag and
