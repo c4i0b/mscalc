@@ -6,6 +6,7 @@
 [![Rust](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org/)
 [![platform](https://img.shields.io/badge/platform-linux-lightgrey.svg)](#-installation)
 [![COPR](https://copr.fedorainfracloud.org/coprs/caiobruno/fedora-packages/package/mscalc/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/caiobruno/fedora-packages/package/mscalc/)
+[![openSUSE](https://img.shields.io/badge/openSUSE-Tumbleweed%20%7C%20Slowroll-73ba25.svg)](https://build.opensuse.org/package/show/home:caiobruno/mscalc)
 
 > **Windows Calculator for Linux, rebuilt in Rust with egui.**
 
@@ -139,6 +140,27 @@ sudo dnf install mscalc
 
 The RPM pulls the required X11, Wayland and OpenGL runtime libraries and
 installs the `mscalc` binary, desktop entry and scalable icon.
+
+### 🦎 openSUSE (OBS)
+
+Prebuilt RPM packages are available for openSUSE Tumbleweed and Slowroll from
+the `home:caiobruno` OBS repository:
+
+**openSUSE Tumbleweed:**
+
+```sh
+sudo zypper addrepo -f https://download.opensuse.org/repositories/home:/caiobruno/opensuse_tumbleweed/home:caiobruno.repo
+sudo zypper refresh
+sudo zypper install mscalc
+```
+
+**openSUSE Slowroll:**
+
+```sh
+sudo zypper addrepo -f https://download.opensuse.org/repositories/home:/caiobruno/opensuse_slowroll/home:caiobruno.repo
+sudo zypper refresh
+sudo zypper install mscalc
+```
 
 ### 📥 Prebuilt Linux binary
 
