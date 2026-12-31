@@ -1,7 +1,7 @@
 # Releases and installation
 
 End-user installation never requires `just` or the repository checkout.
-Development tasks use `just`; distribution has three supported channels:
+Development tasks use `just`; distribution has four supported channels:
 
 - **crates.io (primary)**: `cargo install mscalc` builds and installs the
   binary from source. The crate excludes docs and reference material and
@@ -11,6 +11,9 @@ Development tasks use `just`; distribution has three supported channels:
   [c4i0b/fedora-packages](https://github.com/c4i0b/fedora-packages) for Fedora
   stable releases, Rawhide and EPEL 10:
   `sudo dnf copr enable caiobruno/fedora-packages && sudo dnf install mscalc`.
+- **openSUSE (OBS)**: RPM packages are built from tagged source in
+  [c4i0b/opensuse-packages](https://github.com/c4i0b/opensuse-packages) for
+  openSUSE Tumbleweed and Slowroll in the `home:caiobruno` OBS project.
 - **GitHub Releases (prebuilt Linux binary)**: the release workflow uploads a
   tarball (`mscalc-<version>-linux-<arch>.tar.gz`) and `install.sh`.
   `curl -fsSL https://github.com/c4i0b/mscalc/releases/latest/download/install.sh | bash`
