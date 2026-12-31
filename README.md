@@ -17,15 +17,14 @@ Microsoft**.
 
 ## 💡 Why mscalc?
 
-- 🪟 **Windows 11 Calculator vibes** on Linux: native Rust + egui, without Electron, a web view/Tauri, .NET/WinUI, or a bulky Qt/GTK layer.
-- 🌗 **Native system integration**: light/dark preference and accent color are
-  picked up from the desktop by default.
+- 🪟 **Familiar Windows Calculator workflow on Linux**: for those already used to the Windows Calculator's behavior and features, mscalc brings an equivalent native experience on Linux for everyday productivity without changing habits.
+- 🎯 **Behavior fidelity**: a clean-room port/recreation that preserves as much of the original behavior, keypad layouts, shortcuts and edge cases as possible.
+- ⚡ **Fast and lightweight**: native Rust + egui starts quickly and stays light on CPU and memory.
+- 🌗 **Native system integration**: light/dark preference and accent color are picked up from the desktop by default.
 - 🌍 **12 languages**, locale-aware number formats and dates.
-- ⌨️ **Keyboard-first**: Windows-style shortcuts for modes, memory, history,
-  copy/paste and settings.
+- ⌨️ **Keyboard-first**: Windows-style shortcuts for modes, memory, history, copy/paste and settings.
 - 📴 **Fully local and offline**: no accounts, no telemetry, no network calls.
-- 🧱 **Clean Rust core**: calculator logic is pure Rust and tested without a
-  display; egui only renders state and forwards input.
+- 🧱 **Clean Rust core**: calculator logic is pure Rust and tested without a display; egui only renders state and forwards input.
 
 ## 📸 Screenshots
 
