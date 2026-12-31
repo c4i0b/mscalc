@@ -1,0 +1,345 @@
+{
+  "provenance": {
+    "kind": "genuine-windows-screenshots-and-derived-layout-evidence",
+    "genuine_windows_screenshot": true,
+    "sources": [
+      {
+        "path": "docs/reference/windows/windows11-standard-light.png",
+        "content": "Windows 11 Calculator Standard mode, light theme, 322x502 RGBA",
+        "url": "https://commons.wikimedia.org/wiki/File:Windows_11_Calculator_in_light_mode.png",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Windows_11_Calculator_in_light_mode.png",
+        "author": "Microsoft Corporation",
+        "license": "MIT",
+        "license_url": "https://opensource.org/licenses/mit-license.php",
+        "retrieved": "2026-12-30",
+        "sha256": "fba050b5a7d8295084c578d59f4238b0adc05c16fe7cfc46a38c2c1832c9914c"
+      },
+      {
+        "path": "docs/reference/windows/windows11-standard-dark.png",
+        "content": "Windows 11 Calculator Standard mode, dark theme, 322x534 RGBA",
+        "url": "https://commons.wikimedia.org/wiki/File:Calculator_on_Windows_11_(2).png",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Calculator_on_Windows_11_%282%29.png",
+        "author": "Microsoft Corporation",
+        "license": "MIT",
+        "license_url": "https://opensource.org/licenses/mit-license.php",
+        "retrieved": "2026-12-30",
+        "sha256": "95cec9ac95e1f2f0688d40fceea234cda5e6eb686f4f5fea1a727d6fdaa738f0"
+      },
+      {
+        "path": "docs/reference/windows/microsoft-calculator-official-dark.png",
+        "content": "Official microsoft/calculator repository Standard dark screenshot, 987x1360 RGBA",
+        "url": "https://github.com/microsoft/calculator/blob/main/docs/Images/CalculatorScreenshot.png",
+        "file_url": "https://raw.githubusercontent.com/microsoft/calculator/main/docs/Images/CalculatorScreenshot.png",
+        "author": "Microsoft Corporation",
+        "license": "MIT",
+        "license_url": "https://github.com/microsoft/calculator/blob/main/LICENSE",
+        "retrieved": "2026-12-30",
+        "sha256": "93660ca2542cb7f05dfef05aaaa9716beabbf775c56f23b8ab07d65140717d9f"
+      }
+    ],
+    "xaml_study_sources": [
+      "target/reference/CalculatorStandardOperators.xaml (XAML study, read only)",
+      "target/reference/Calculator.xaml (XAML study, read only)"
+    ],
+    "usage_note": "Reference-only evidence under docs/reference/windows. Never shipped in src/assets or packaged artefacts. No Microsoft code, logos or screenshots were copied into the implementation; the bundled Inter font is open-source under SIL OFL 1.1 (assets/fonts/OFL-Inter.txt).",
+    "limitation": "The genuine screenshots include a 32 px Windows titlebar and have different pixel dimensions. tools/visual-check.sh compares raw top-left common areas and temporary client-area aligned crops (titlebar cropped, resized to 360x540 in /tmp). The official high-resolution GitHub screenshot has a black desktop margin, different scale and color profile, so it is retained for provenance rather than as the primary pixel gate."
+  },
+  "xaml_study_notes": {
+    "standard_operators_grid": {
+      "rows": 6,
+      "columns": 4,
+      "sizing": "equal star rows and columns with zero gutters"
+    },
+    "adaptive_states": {
+      "large_min": [
+        780,
+        814
+      ],
+      "medium_min": [
+        468,
+        500
+      ],
+      "small_min_height": 260,
+      "show_standard_functions_min_height": 394,
+      "number_pad_font_sizes": {
+        "large": 38,
+        "medium": 24,
+        "small": 18,
+        "tiny": 12
+      },
+      "explicit_function_font_sizes": {
+        "top_row_clear_entries": 16,
+        "second_row_invert_and_square": 18
+      },
+      "display_row_weights": {
+        "expression": 22,
+        "result": 72,
+        "memory_controls": 32,
+        "num_pad": 308
+      },
+      "display_max_font_sizes": {
+        "height_gte_800": 72,
+        "height_gte_640": 46,
+        "default": 26
+      }
+    },
+    "operator_column": "divide, multiply, subtract, add and negate use operator/symbol button styles; equals is the accent button"
+  },
+  "implementation_tokens": {
+    "window_size": [
+      360,
+      540
+    ],
+    "keypad_margin": 5,
+    "key_spacing": 2,
+    "button_corner_radius": 4,
+    "button_border_width": 1,
+    "window_corner_radius": 8,
+    "top_bar_height": 48,
+    "display_fraction": 0.23,
+    "display_height_at_window_size": 110,
+    "display_padding": {
+      "horizontal": 10,
+      "top": 12,
+      "bottom": 20
+    },
+    "memory_row_height": 32,
+    "fonts": {
+      "display": 50,
+      "expression": 16,
+      "key": 22,
+      "operator": 20,
+      "function": 16,
+      "memory": 14,
+      "top_bar_selected": 20,
+      "top_bar_unselected": 16
+    },
+    "light_palette_rgb": {
+      "background": [
+        243,
+        243,
+        243
+      ],
+      "display_background": [
+        243,
+        243,
+        243
+      ],
+      "display_text": [
+        0,
+        0,
+        0
+      ],
+      "expression_text": [
+        96,
+        96,
+        96
+      ],
+      "key_background": [
+        255,
+        255,
+        255
+      ],
+      "key_hover": [
+        240,
+        240,
+        240
+      ],
+      "key_text": [
+        26,
+        26,
+        26
+      ],
+      "function_key_background": [
+        249,
+        249,
+        249
+      ],
+      "function_key_hover": [
+        237,
+        237,
+        237
+      ],
+      "function_key_text": [
+        26,
+        26,
+        26
+      ],
+      "accent": [
+        0,
+        103,
+        192
+      ],
+      "accent_hover": [
+        25,
+        117,
+        197
+      ],
+      "accent_text": [
+        255,
+        255,
+        255
+      ],
+      "border": [
+        229,
+        229,
+        229
+      ],
+      "disabled_text": [
+        155,
+        155,
+        155
+      ]
+    },
+    "dark_palette_rgb": {
+      "background": [
+        32,
+        32,
+        32
+      ],
+      "display_background": [
+        32,
+        32,
+        32
+      ],
+      "display_text": [
+        255,
+        255,
+        255
+      ],
+      "expression_text": [
+        160,
+        160,
+        160
+      ],
+      "key_background": [
+        59,
+        59,
+        59
+      ],
+      "key_hover": [
+        68,
+        68,
+        68
+      ],
+      "key_text": [
+        255,
+        255,
+        255
+      ],
+      "function_key_background": [
+        50,
+        50,
+        50
+      ],
+      "function_key_hover": [
+        60,
+        60,
+        60
+      ],
+      "function_key_text": [
+        255,
+        255,
+        255
+      ],
+      "accent": [
+        76,
+        194,
+        255
+      ],
+      "accent_hover": [
+        106,
+        205,
+        255
+      ],
+      "accent_text": [
+        0,
+        0,
+        0
+      ],
+      "border": [
+        53,
+        53,
+        53
+      ],
+      "disabled_text": [
+        113,
+        113,
+        113
+      ]
+    }
+  },
+  "deterministic_captures": {
+    "light": {
+      "path": "docs/reference/captures/mscalc-light.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "846bd06105fd08615d1761e4408a3eb9ff56dcbde9362a11dc7f22346a8c00f1"
+    },
+    "dark": {
+      "path": "docs/reference/captures/mscalc-dark.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "78ad59dc330050d4a2eaa43bf9f1ee0eaf98f5cd2ff69050e2cee611ce840b7c"
+    }
+  },
+  "comparison_metrics": {
+    "tool": "craft-anything-cli web-pixels-compare --common-area --tolerance 8",
+    "raw_genuine_reference": {
+      "light": {
+        "against": "docs/reference/windows/windows11-standard-light.png",
+        "common_area": [
+          322,
+          502
+        ],
+        "differing_pixels": 27867,
+        "total_pixels": 161644,
+        "difference_fraction": 0.17239736705352504,
+        "layout_similarity": 0.89,
+        "perceptual_similarity": 0.658,
+        "max_channel_delta": 255
+      },
+      "dark": {
+        "against": "docs/reference/windows/windows11-standard-dark.png",
+        "common_area": [
+          322,
+          534
+        ],
+        "differing_pixels": 38660,
+        "total_pixels": 171948,
+        "difference_fraction": 0.22483541535813154,
+        "layout_similarity": 0.873,
+        "perceptual_similarity": 0.513,
+        "max_channel_delta": 255
+      }
+    },
+    "client_area_aligned": {
+      "method": "Temporary /tmp copy of each genuine reference: crop top 32 px titlebar, bilinear resize to 360x540; originals untouched.",
+      "light": {
+        "differing_pixels": 16845,
+        "total_pixels": 194400,
+        "difference_fraction": 0.08665123456790123,
+        "layout_similarity": 0.99,
+        "perceptual_similarity": 0.855
+      },
+      "dark": {
+        "differing_pixels": 17144,
+        "total_pixels": 194400,
+        "difference_fraction": 0.08818930041152263,
+        "layout_similarity": 0.982,
+        "perceptual_similarity": 0.834
+      }
+    },
+    "deterministic_capture_gate": "tools/visual-check.sh compares fresh Standard captures against docs/reference/captures/mscalc-light/dark.png and docs/reference/captures/modes/mscalc-std-light/dark.png with craft-anything-cli web-pixels-compare --tolerance 0; identical and 0 differing pixels required. Refresh with just visual-reference.",
+    "remaining_differences": [
+      "Inter (OFL) differs slightly from Segoe UI Variable in weight and glyph shapes.",
+      "The top bar uses six compact mode tabs (Std/Sci/Prog/Date/Unit/Graph) instead of the Windows mode-switch icon.",
+      "Icons (hamburger, history, backspace, memory overflow) are independently drawn approximations.",
+      "Deterministic captures are 360x540 client-area renders without the Windows titlebar."
+    ]
+  }
+}

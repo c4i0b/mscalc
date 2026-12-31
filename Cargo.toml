@@ -1,0 +1,37 @@
+[package]
+name = "mscalc"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+description = "Windows Calculator experience for Linux in Rust"
+repository = "https://github.com/c4i0b/mscalc"
+readme = "README.md"
+keywords = ["calculator", "desktop", "egui", "windows-calculator"]
+categories = ["gui"]
+include = [
+    "/Cargo.lock",
+    "/Cargo.toml",
+    "/LICENSE",
+    "/README.md",
+    "/assets/fonts/*",
+    "/assets/mscalc-icon.png",
+    "/assets/mscalc.svg",
+    "/src/**",
+]
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = [
+    "accesskit",
+    "clipboard",
+    "default_fonts",
+    "glow",
+    "wayland",
+    "x11",
+] }
+dynamic-color = "0.1"
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
+fluent-bundle = "0.16"
+image = { version = "0.25", default-features = false, features = ["png"] }
+rust_decimal = { version = "1.43", features = ["maths"] }
+unic-langid = "0.9"

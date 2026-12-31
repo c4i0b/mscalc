@@ -1,0 +1,52 @@
+name: release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: ${{ github.event.release.prerelease == false }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            ca-certificates pkg-config libegl1 libegl1-mesa-dev libgl1-mesa-dev \
+            libwayland-dev libx11-dev libx11-xcb-dev libxcursor-dev libxi-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libxrandr-dev libxcb1-dev
+      - name: Verify tagged version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          tagged="$(sed -n 's/^version = "\(.*\)"$/\1/p' Cargo.toml | head -n 1)"
+          if [[ "$version" != "$tagged" ]]; then
+            echo "tag $RELEASE_TAG carries Cargo.toml version $tagged" >&2
+            exit 1
+          fi
+      - name: Build release tarball
+        run: |
+          set -euo pipefail
+          cargo build --release --locked
+          packaging/package.sh
+      - name: Upload release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          assets=(target/mscalc-*-linux-*.tar.gz)
+          if (( ${#assets[@]} == 0 )); then
+            echo "no release tarball found" >&2
+            exit 1
+          fi
+          gh release upload "$RELEASE_TAG" "${assets[@]}" packaging/install.sh --clobber

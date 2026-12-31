@@ -1,0 +1,245 @@
+{
+  "provenance": {
+    "kind": "genuine-windows-mode-references-and-deterministic-captures",
+    "genuine_windows_modes": [
+      "Scientific",
+      "Programmer",
+      "Unit Converter"
+    ],
+    "sources": [
+      {
+        "path": "docs/reference/windows/windows11-programmer-wikimedia.png",
+        "content": "Windows 11 Calculator Programmer mode, dark theme, German UI, 7680x4081 RGBA full-screen",
+        "mode": "Programmer",
+        "url": "https://commons.wikimedia.org/wiki/File:20221121_19_50_29-Windows_Rechner,_Programmierer.png",
+        "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/20221121_19_50_29-Windows_Rechner%2C_Programmierer.png",
+        "author": "Software Microsoft Corporation; screenshot PantheraLeo1359531",
+        "license": "MIT",
+        "license_url": "https://opensource.org/licenses/mit-license.php",
+        "retrieved": "2026-12-30",
+        "sha256": "e1d91e79741a340dacec8cea92ce9d2b0cd6042a8aca9ea533963973e76c460c"
+      },
+      {
+        "path": "docs/reference/windows/microsoft-unit-converter-light.png",
+        "content": "Windows Calculator Unit Converter mode (Volume) light theme, frame 0 extracted from MIT docs/Images/VisualStates/Converter1.gif, 1026x894 PNG (Windows 10-era layout)",
+        "mode": "Unit Converter",
+        "url": "https://github.com/microsoft/calculator/blob/main/docs/Images/VisualStates/Converter1.gif",
+        "file_url": "https://raw.githubusercontent.com/microsoft/calculator/main/docs/Images/VisualStates/Converter1.gif",
+        "author": "Microsoft Corporation",
+        "license": "MIT",
+        "license_url": "https://github.com/microsoft/calculator/blob/main/LICENSE",
+        "retrieved": "2026-12-30",
+        "source_gif_sha256": "845e40d61c80364ff47bcffb55b0ba43096491dcfedb9a826f6b20162dff95d5",
+        "sha256": "e21587adbd8376e2850ab3f25bbaadd5adf399ec11884476bbc289ccb3a752d0"
+      },
+      {
+        "path": "docs/reference/windows/microsoft-scientific-light.png",
+        "content": "Windows Calculator Scientific mode, light theme, frame 0 extracted from MIT docs/Images/VisualStates/Scientific1.gif, 853x886 RGBA PNG (Windows 10-era layout with History side pane open)",
+        "mode": "Scientific",
+        "url": "https://github.com/microsoft/calculator/blob/main/docs/Images/VisualStates/Scientific1.gif",
+        "file_url": "https://raw.githubusercontent.com/microsoft/calculator/main/docs/Images/VisualStates/Scientific1.gif",
+        "author": "Microsoft Corporation",
+        "license": "MIT",
+        "license_url": "https://github.com/microsoft/calculator/blob/main/LICENSE",
+        "retrieved": "2026-12-30",
+        "source_gif_sha256": "5c7231761b3c4702d896b2d0c3e7d8ce143dc004bde8ffffe803ee268153fb36",
+        "sha256": "31409fa5ca6be8892692cc7cacf492a4d5b3d966bcb16bad111088e89647d22d",
+        "comparison_crop": {
+          "crop_box": [
+            18,
+            52,
+            498,
+            760
+          ],
+          "method": "Client-area keypad column crop (titlebar and open History side pane excluded), bilinear resize to 360x540 in /tmp during just visual"
+        }
+      }
+    ],
+    "usage_note": "Reference-only evidence under docs/reference/windows. Never shipped in src/assets or packaged artefacts. No Microsoft code, logos or screenshots were copied into the implementation; the bundled Inter font is open-source under SIL OFL 1.1 (assets/fonts/OFL-Inter.txt).",
+    "limitation": "Non-MIT Microsoft Store listing screenshots and derived client crops were removed for provenance cleanliness. Retained references are MIT-licensed: Wikimedia Standard light/dark, the Programmer Wikimedia capture, the Unit Converter VisualStates GIF frame and the Scientific light VisualStates GIF frame (Windows 10-era layout with History pane open). There is no retained genuine reference for Graphing, dark Scientific or Date Calculation, so those genuine-reference comparisons are unavailable; deterministic captures under docs/reference/captures/modes cover every mode in light and dark at 360x540 and remain regression-gated. Standard remains the strictest pixel-gated reference comparison."
+  },
+  "cli": {
+    "mode_flag": "--mode std|sci|prog|date|unit|graph",
+    "default_mode": "std",
+    "screenshot_contract": "--mode <mode> --theme light|dark --screenshot <file.png>"
+  },
+  "ui_polish": {
+    "programmer": [
+      "Base (HEX/DEC/OCT/BIN) and Width (QWORD/DWORD/WORD/BYTE) segmented selectors with Windows-style selected accent.",
+      "Grouped main 5x5 keypad, dedicated Bitwise row (AND/OR/XOR/NOT/MOD), and Shift & parentheses row (Lsh/Rsh/parens).",
+      "Hex digit keys A-F disable according to the active base; backspace uses the painted icon.",
+      "Keyboard characters (0-9, A-F, operators, bitwise, shift, parentheses, equals) and editing keys verified by unit tests."
+    ],
+    "date": [
+      "Segmented mode control (Difference / Add or subtract) and segmented operation control (Add / Subtract).",
+      "Full-width labeled date fields with YYYY-MM-DD hint, two-column labeled offset fields (Years/Months/Weeks/Days), and bottom-anchored Clear.",
+      "Enter in a valid date or offset field recalculates; invalid text remains visible with the core error in the display."
+    ],
+    "unit": [
+      "Category selector followed by From value/unit, right-aligned Swap icon control, and To unit selector.",
+      "Value input is visually larger than selectors; converted result remains the shared large display with unit context line.",
+      "Arrow glyph replaced with ASCII \"to\" so the expression renders with the bundled font."
+    ]
+  },
+  "deterministic_captures": {
+    "std-light": {
+      "path": "docs/reference/captures/modes/mscalc-std-light.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "846bd06105fd08615d1761e4408a3eb9ff56dcbde9362a11dc7f22346a8c00f1"
+    },
+    "std-dark": {
+      "path": "docs/reference/captures/modes/mscalc-std-dark.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "78ad59dc330050d4a2eaa43bf9f1ee0eaf98f5cd2ff69050e2cee611ce840b7c"
+    },
+    "sci-light": {
+      "path": "docs/reference/captures/modes/mscalc-sci-light.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "d5a3cea2fe44aece0e3971760e34a59e5a5bf42eed9f66383e0ba1f72700198b"
+    },
+    "sci-dark": {
+      "path": "docs/reference/captures/modes/mscalc-sci-dark.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "28dc449587c6d8939f3ffa353a5e31d6f288c56fe2f7e2bb6e9ffcf1cad13dab"
+    },
+    "prog-light": {
+      "path": "docs/reference/captures/modes/mscalc-prog-light.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "064bbecefdac22b042cc366be7c55df51253cb7688c862272a8d44b8ef5fdb70"
+    },
+    "prog-dark": {
+      "path": "docs/reference/captures/modes/mscalc-prog-dark.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "23e4a60b49bf136426afe38f2c3064c6834edb4d84a3cb244c7507ccc9fe1350"
+    },
+    "date-light": {
+      "path": "docs/reference/captures/modes/mscalc-date-light.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "e6845d896b62ff0885f4e37f16dac8c4c31003293d68bb104f30f2acf4a07809"
+    },
+    "date-dark": {
+      "path": "docs/reference/captures/modes/mscalc-date-dark.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "db9d84c3fc50fef36550875823c2b528eebb1ff5c51d1f1558b0c93c8a9973a6"
+    },
+    "unit-light": {
+      "path": "docs/reference/captures/modes/mscalc-unit-light.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "932130229dffd48289efaac6827e61c6688fbe2cb1083ef6ed44494a98d6e055"
+    },
+    "unit-dark": {
+      "path": "docs/reference/captures/modes/mscalc-unit-dark.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "793ca2483b8fa5d3cb9f370c7174d28f2d6d591c4c456755b9c0f4ff3676e978"
+    },
+    "graph-light": {
+      "path": "docs/reference/captures/modes/mscalc-graph-light.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "85b4a79e760e3c874b414fc38355438e889359d407aa543ee530fb38adf16531"
+    },
+    "graph-dark": {
+      "path": "docs/reference/captures/modes/mscalc-graph-dark.png",
+      "size": [
+        360,
+        540
+      ],
+      "sha256": "1056329994fa58f50817b078da7e8699d1ff280957ba88b079271e503dbd848d"
+    }
+  },
+  "comparison_metrics": {
+    "tool": "craft-anything-cli web-pixels-compare",
+    "light_vs_dark": {
+      "std": {
+        "differing_pixels": 194398,
+        "total_pixels": 194400
+      },
+      "sci": {
+        "differing_pixels": 194393,
+        "total_pixels": 194400
+      },
+      "prog": {
+        "differing_pixels": 194398,
+        "total_pixels": 194400
+      },
+      "date": {
+        "differing_pixels": 194395,
+        "total_pixels": 194400
+      },
+      "unit": {
+        "differing_pixels": 194394,
+        "total_pixels": 194400
+      },
+      "graph": {
+        "differing_pixels": 194399,
+        "total_pixels": 194400
+      }
+    },
+    "standard_reference_gate": "Unchanged and passing in tools/visual-check.sh (raw and client-area-aligned comparisons against windows11-standard-light/dark.png).",
+    "pixel_regression_gate": "tools/visual-check.sh compares each fresh light/dark capture for all six modes against its committed deterministic capture under docs/reference/captures/modes/ (and Standard against docs/reference/captures/mscalc-light/dark.png) with craft-anything-cli web-pixels-compare --tolerance 0; identical and 0 differing pixels required. Refresh with just visual-reference.",
+    "genuine_reference_aligned": {
+      "tool": "craft-anything-cli web-pixels-compare --common-area --tolerance <per-reference>",
+      "method": "Temporary /tmp aligned copies resized to 360x540 from retained MIT reference crops; originals under docs/reference/windows are never modified. Scientific light uses tolerance 24 for the Windows 10-era GIF palette. Store-derived dark Scientific and Graphing reference comparisons were removed with the non-MIT media.",
+      "scientific-light": {
+        "capture": "docs/reference/captures/modes/mscalc-sci-light.png",
+        "against": "docs/reference/windows/microsoft-scientific-light.png",
+        "alignment": "Crop client-area keypad column [18,52,498,760] from Scientific1.gif frame 0 (titlebar and History side pane excluded), bilinear resize to 360x540 in /tmp.",
+        "tolerance": 24,
+        "differing_pixels": 146996,
+        "total_pixels": 194400,
+        "difference_fraction": 0.7561522633744856,
+        "layout_similarity": 0.263,
+        "perceptual_similarity": 0.577,
+        "max_channel_delta": 255
+      },
+      "thresholds": {
+        "scientific-light": {
+          "min_layout_similarity": 0.25,
+          "min_perceptual_similarity": 0.4,
+          "max_difference_fraction": 0.85
+        }
+      },
+      "light_graphing_note": "No genuine Graphing visual reference is retained after removing non-MIT Store media; Graphing light and dark captures are covered by the deterministic regression gate and light/dark palette compare, not a genuine-reference pixel gate."
+    }
+  },
+  "visual_check": {
+    "command": "just visual",
+    "captures": "All six modes (std, sci, prog, date, unit, graph) captured in light and dark at 360x540 under Xvfb; PNG signature, dimensions and non-empty size asserted.",
+    "palette_compare": "Every mode light/dark pair compared with craft-anything web-pixels-compare; comparable, 360x540, non-identical and >1000 differing pixels asserted.",
+    "reference_compare": "Standard light/dark raw and aligned genuine-reference thresholds retained; Scientific light appends the MIT VisualStates aligned genuine-reference threshold check. Store-derived dark Scientific and Graphing reference checks were removed.",
+    "pixel_regression_gate": "Each of the 12 mode captures plus the 2 top-level Standard captures must match its committed deterministic capture at tolerance 0; just visual fails until just visual-reference refreshes captures, JSON hashes/metrics and README metrics.",
+    "hidpi": "The CLI screenshot contract has no --scale-factor flag; captures are 1x logical 360x540 under Xvfb. HiDPI scaling is not pixel-gated; deterministic capture layout assertions cover the 360x540 geometry."
+  }
+}

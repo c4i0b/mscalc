@@ -1,0 +1,91 @@
+Genuine Windows Calculator reference screenshots
+===============================================
+
+These images are reference-only visual evidence for mscalc. They are never
+shipped in the application or in src/assets, and no Microsoft code, logo or
+font was copied into the implementation. Every retained image is MIT-licensed
+and attribution is to Microsoft Corporation or the credited Wikimedia author.
+
+Non-MIT Microsoft Store listing media
+-------------------------------------
+Earlier revisions stored Microsoft Store product listing screenshots
+(Programmer, Date Calculation, Scientific and Graphing) and derived client
+crops. Those files were not MIT-licensed and their "authorized" provenance
+could not be verified, so they were removed from the repository for provenance
+cleanliness. No Store-derived hashes, crop metadata or comparison gates are
+retained. There is no genuine retained visual reference for Graphing or dark
+Scientific mode, nor for Date Calculation; deterministic app captures remain
+regression-gated for every mode.
+
+1. windows11-standard-light.png
+   Content: Windows 11 Calculator, Standard mode, light theme (322x502 RGBA)
+   Source page: https://commons.wikimedia.org/wiki/File:Windows_11_Calculator_in_light_mode.png
+   File URL: https://upload.wikimedia.org/wikipedia/commons/0/01/Windows_11_Calculator_in_light_mode.png
+   Author: Microsoft Corporation (own screenshot)
+   License: MIT (Wikimedia Commons; https://opensource.org/licenses/mit-license.php)
+   Retrieved: 2026-12-30
+   SHA-256: fba050b5a7d8295084c578d59f4238b0adc05c16fe7cfc46a38c2c1832c9914c
+
+2. windows11-standard-dark.png
+   Content: Windows 11 Calculator, Standard mode, dark theme (322x534 RGBA)
+   Source page: https://commons.wikimedia.org/wiki/File:Calculator_on_Windows_11_(2).png
+   File URL: https://upload.wikimedia.org/wikipedia/commons/b/b7/Calculator_on_Windows_11_%282%29.png
+   Author: Microsoft Corporation
+   License: MIT (Wikimedia Commons, credit to microsoft/calculator on GitHub)
+   Retrieved: 2026-12-30
+   SHA-256: 95cec9ac95e1f2f0688d40fceea234cda5e6eb686f4f5fea1a727d6fdaa738f0
+
+3. microsoft-calculator-official-dark.png
+   Content: Microsoft Calculator repository screenshot, Standard mode, dark (987x1360 RGBA)
+   Source page: https://github.com/microsoft/calculator/blob/main/docs/Images/CalculatorScreenshot.png
+   File URL: https://raw.githubusercontent.com/microsoft/calculator/main/docs/Images/CalculatorScreenshot.png
+   Author: Microsoft Corporation
+   License: MIT (https://github.com/microsoft/calculator/blob/main/LICENSE)
+   Retrieved: 2026-12-30
+   SHA-256: 93660ca2542cb7f05dfef05aaaa9716beabbf775c56f23b8ab07d65140717d9f
+
+4. windows11-programmer-wikimedia.png
+   Content: Windows 11 Calculator, Programmer mode, dark theme, German UI
+   ("Programmierer"), full-screen capture (7680x4081 RGBA)
+   Source page: https://commons.wikimedia.org/wiki/File:20221121_19_50_29-Windows_Rechner,_Programmierer.png
+   File URL: https://upload.wikimedia.org/wikipedia/commons/5/5c/20221121_19_50_29-Windows_Rechner%2C_Programmierer.png
+   Author: Software Microsoft Corporation; screenshot PantheraLeo1359531
+   License: MIT (Wikimedia Commons; https://opensource.org/licenses/mit-license.php)
+   Retrieved: 2026-12-30
+   SHA-256: e1d91e79741a340dacec8cea92ce9d2b0cd6042a8aca9ea533963973e76c460c
+
+5. microsoft-unit-converter-light.png
+   Content: Windows Calculator Unit Converter mode, light theme (Volume),
+   first frame extracted from microsoft/calculator docs/Images/VisualStates/
+   Converter1.gif (Windows 10-era layout, 1026x894 PNG)
+   Source page: https://github.com/microsoft/calculator/blob/main/docs/Images/VisualStates/Converter1.gif
+   File URL: https://raw.githubusercontent.com/microsoft/calculator/main/docs/Images/VisualStates/Converter1.gif
+   Author: Microsoft Corporation
+   License: MIT (https://github.com/microsoft/calculator/blob/main/LICENSE)
+   Retrieved: 2026-12-30
+   Source GIF SHA-256: 845e40d61c80364ff47bcffb55b0ba43096491dcfedb9a826f6b20162dff95d5
+   Derived frame-0 PNG SHA-256: e21587adbd8376e2850ab3f25bbaadd5adf399ec11884476bbc289ccb3a752d0
+
+6. microsoft-scientific-light.png
+   Content: Windows Calculator Scientific mode, light theme, frame 0 extracted
+   from microsoft/calculator docs/Images/VisualStates/Scientific1.gif
+   (853x886 RGBA PNG, Windows 10-era layout with History side pane open)
+   Source page: https://github.com/microsoft/calculator/blob/main/docs/Images/VisualStates/Scientific1.gif
+   File URL: https://raw.githubusercontent.com/microsoft/calculator/main/docs/Images/VisualStates/Scientific1.gif
+   Author: Microsoft Corporation
+   License: MIT (https://github.com/microsoft/calculator/blob/main/LICENSE)
+   Retrieved: 2026-12-30
+   Source GIF SHA-256: 5c7231761b3c4702d896b2d0c3e7d8ce143dc004bde8ffffe803ee268153fb36
+   Derived frame-0 PNG SHA-256: 31409fa5ca6be8892692cc7cacf492a4d5b3d966bcb16bad111088e89647d22d
+
+Usage note
+----------
+Reference-only, for measuring layout, palette and visual parity. Keep these
+files out of packaged artefacts and do not derive app assets from them.
+tools/visual-check.sh compares the deterministic captures against the first
+two images directly and against temporary client-area-aligned crops (32 px
+titlebar removed, resized to 360x540) generated under /tmp; the originals in
+this folder are never modified. The Scientific light comparison uses a
+temporary 360x540 crop of the MIT VisualStates frame; its original is never
+modified. Scientific dark and Graphing have no genuine reference comparison;
+their deterministic captures remain regression-gated.

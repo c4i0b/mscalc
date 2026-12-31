@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+if command -v cargo >/dev/null 2>&1; then
+    exec bash "$root/tools/pre-commit.sh" "$@"
+fi
+
+exec podman compose -f "$root/compose.yml" run --rm tooling tools/pre-commit.sh "$@"

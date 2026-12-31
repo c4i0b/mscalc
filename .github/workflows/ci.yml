@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build tooling image
+        run: docker build -f Containerfile -t mscalc/tooling:ci .
+      - name: Full gate
+        run: |
+          docker run --rm \
+            --shm-size=1g \
+            -v "$PWD:/app" \
+            -w /app \
+            -e HOME=/tmp \
+            mscalc/tooling:ci \
+            bash -c 'git config --global --add safe.directory /app && tools/lint.sh && tools/test.sh && tools/visual-check.sh'
