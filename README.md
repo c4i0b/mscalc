@@ -5,6 +5,7 @@
 [![license](https://img.shields.io/crates/l/mscalc.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org/)
 [![platform](https://img.shields.io/badge/platform-linux-lightgrey.svg)](#-installation)
+[![COPR](https://copr.fedorainfracloud.org/coprs/caiobruno/fedora-packages/package/mscalc/status_image/last_build.png)](https://copr.fedorainfracloud.org/coprs/caiobruno/fedora-packages/package/mscalc/)
 
 > **Windows Calculator for Linux, rebuilt in Rust with egui.**
 
@@ -122,7 +123,22 @@ cargo install mscalc
 ```
 
 This installs the `mscalc` binary into Cargo's bin directory. To also install
-the desktop entry and scalable icon, use the prebuilt release installer below.
+the desktop entry and scalable icon, use the Fedora package or the prebuilt
+release installer below.
+
+### 🐧 Fedora (COPR)
+
+Prebuilt RPM packages are available for Fedora stable releases, Rawhide and
+EPEL 10 from the
+[mscalc COPR package](https://copr.fedorainfracloud.org/coprs/caiobruno/fedora-packages/package/mscalc/):
+
+```sh
+sudo dnf copr enable caiobruno/fedora-packages
+sudo dnf install mscalc
+```
+
+The RPM pulls the required X11, Wayland and OpenGL runtime libraries and
+installs the `mscalc` binary, desktop entry and scalable icon.
 
 ### 📥 Prebuilt Linux binary
 
