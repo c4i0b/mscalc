@@ -10,13 +10,24 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  gate:
+    name: ${{ matrix.gate }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - gate: lint
+            command: tools/lint.sh
+          - gate: test
+            command: tools/test.sh
+          - gate: visual
+            command: tools/visual-check.sh
     steps:
       - uses: actions/checkout@v5
       - name: Build tooling image
         run: docker build -f Containerfile -t mscalc/tooling:ci .
-      - name: Full gate
+      - name: Run ${{ matrix.gate }} gate
         run: |
           docker run --rm \
             --shm-size=1g \
@@ -24,4 +35,4 @@ jobs:
             -w /app \
             -e HOME=/tmp \
             mscalc/tooling:ci \
-            bash -c 'git config --global --add safe.directory /app && tools/lint.sh && tools/test.sh && tools/visual-check.sh'
+            bash -c "git config --global --add safe.directory /app && ${{ matrix.command }}"
